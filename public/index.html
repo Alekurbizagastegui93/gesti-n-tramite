@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Portal oficial de trámites en línea de la Municipalidad Provincial de Yau. Rápido, seguro y transparente." />
+  <meta name="robots" content="index, follow" />
+  <title>Trámite Fácil Yau | Municipalidad Provincial de Yau</title>
+
+  <!-- Fuentes oficiales: Roboto (gubernamental) -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Iconos oficiales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Favicon oficial -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>Escudo Yau</text></svg>">
+
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+
+<body>
+  <!-- Header Oficial -->
+  <header class="gov-header">
+    <div class="top-bar">
+      <div class="container">
+        <span><i class="fas fa-shield-alt"></i> Portal Oficial del Gobierno Local</span>
+        <div class="gov-links">
+          <a href="#"><i class="fas fa-headset"></i> Atención al Ciudadano</a>
+          <a href="#"><i class="fas fa-lock"></i> Seguridad</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-header">
+      <div class="container header-content">
+        <div class="logo-gov">
+          <div class="escudo" style="width:70px;height:70px;background:#003366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.8rem;text-align:center;line-height:1.1;">Escudo<br>Yau</div>
+          <div>
+            <h1>Municipalidad Provincial de Yau</h1>
+            <p class="slogan">"Transparencia, Eficiencia y Servicio"</p>
+          </div>
+        </div>
+        <nav class="nav-principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#tramites">Mis Trámites</a>
+          <a href="#ayuda">Ayuda</a>
+          <button id="loginBtn" class="btn-login"><i class="fas fa-user"></i> Iniciar Sesión</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Institucional -->
+  <section class="hero-gov" id="inicio">
+    <div class="container">
+      <div class="hero-content">
+        <h2>Trámite Fácil Yau</h2>
+        <p class="lead">
+          Presenta tus solicitudes <strong>100% en línea</strong>, con <strong>priorización inteligente</strong> y <strong>notificaciones en tiempo real</strong>.
+        </p>
+        <div class="badges">
+          <span class="badge"><i class="fas fa-robot"></i> IA Predictiva</span>
+          <span class="badge"><i class="fas fa-bell"></i> Alertas Instantáneas</span>
+          <span class="badge"><i class="fas fa-shield-alt"></i> Datos Protegidos</span>
+        </div>
+        <a href="#nuevo-tramite" class="btn-cta">
+          <i class="fas fa-arrow-right"></i> Iniciar Trámite Ahora
+        </a>
+      </div>
+      <div class="hero-image">
+        <div style="width:100%;height:350px;background:linear-gradient(135deg, #3182ce 0%, #2c5aa0 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+          <i class="fas fa-users" style="font-size:4rem;opacity:0.8;"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario de Trámite -->
+  <main class="container main-content">
+    <section class="form-section" id="nuevo-tramite">
+      <div class="card-gov">
+        <div class="card-header">
+          <i class="fas fa-file-signature"></i>
+          <h3>Iniciar Nuevo Trámite</h3>
+        </div>
+        <form id="tramiteForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tipo">Tipo de Trámite *</label>
+              <select id="tipo" required>
+                <option value="">Seleccione...</option>
+                <option value="licencia_construccion">Licencia de Construcción</option>
+                <option value="pago_predial">Pago de Impuesto Predial</option>
+                <option value="certificado_residencia">Certificado de Residencia</option>
+                <option value="denuncia">Denuncia Administrativa</option>
+                <option value="emergencia">Emergencia (Prioridad Alta)</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Nivel de Urgencia</label>
+              <div class="radio-group" role="radiogroup" aria-label="Nivel de urgencia">
+                <label><input type="radio" name="urgencia" id="urgencia_baja" value="1"> Baja</label>
+                <label><input type="radio" name="urgencia" id="urgencia_media" value="2" checked> Media</label>
+                <label><input type="radio" name="urgencia" id="urgencia_alta" value="3"> Alta</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="descripcion">Descripción Detallada *</label>
+            <textarea id="descripcion" rows="6" maxlength="1500" placeholder="Describa su solicitud con claridad. Incluya fechas, direcciones y detalles relevantes." required></textarea>
+            <small>Caracteres: <span id="charCount">0</span>/1500</small>
+          </div>
+
+          <div class="form-group full">
+            <label for="archivos">Adjuntar Documentos</label>
+            <div class="file-upload">
+              <input type="file" id="archivos" name="archivos" multiple accept=".pdf,.jpg,.jpeg,.png" />
+              <label for="archivos" class="file-label">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Arrastra archivos o haz clic para subir</span>
+                <small>PDF, JPG, PNG • Máx. 10MB</small>
+              </label>
+            </div>
+            <div id="fileList"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary-gov" id="submitBtn">
+              <span class="text">Enviar Trámite</span>
+              <span class="loader" style="display:none"><i class="fas fa-spinner fa-spin"></i></span>
+            </button>
+            <button type="reset" class="btn-secondary-gov">Limpiar Formulario</button>
+          </div>
+        </form>
+
+        <div id="formMessage" class="message-gov" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- Mis Trámites -->
+    <section class="tramites-section" id="tramites">
+      <h3><i class="fas fa-history"></i> Mis Trámites Recientes</h3>
+      <div id="tramitesList" class="tramites-grid">
+        <!-- Cargado con JS -->
+      </div>
+      <p class="empty-state" id="emptyState">No has iniciado ningún trámite aún.</p>
+    </section>
+  </main>
+
+  <!-- Footer Oficial -->
+  <footer class="gov-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>Municipalidad Provincial de Yau</h4>
+        <p>Av. Principal 123, Yau, Perú</p>
+        <p><i class="fas fa-phone"></i> (01) 234-5678</p>
+        <p><i class="fas fa-envelope"></i> atencion@yau.gob.pe</p>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces Útiles</h4>
+        <a href="#">Portal de Transparencia</a>
+        <a href="#">Mesa de Partes Virtual</a>
+        <a href="#">Normativa Municipal</a>
+      </div>
+      <div class="footer-col">
+        <h4>Certificaciones</h4>
+        <p><i class="fas fa-certificate"></i> ISO 9001:2015</p>
+        <p><i class="fas fa-lock"></i> Certificado SSL</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Municipalidad Provincial de Yau. Todos los derechos reservados.</p>
+      <p>Diseñado con <i class="fas fa-heart"></i> para los ciudadanos</p>
+    </div>
+  </footer>
+
+  <!-- Modal de Autenticación -->
+  <div id="authModal" class="modal-gov" style="display:none">
+    <div class="modal-content-gov">
+      <span class="close-modal">×</span>
+      <div class="auth-tabs">
+        <button class="tab-active" data-tab="login">Iniciar Sesión</button>
+        <button data-tab="register">Registrarse</button>
+      </div>
+
+      <!-- Login -->
+      <form id="loginForm" class="auth-form">
+        <h3>Bienvenido de nuevo</h3>
+        <label for="loginEmail" class="sr-only">Correo electrónico</label>
+        <input type="email" id="loginEmail" name="email" placeholder="Correo institucional o personal" required />
+        <label for="loginPassword" class="sr-only">Contraseña</label>
+        <input type="password" id="loginPassword" name="password" placeholder="Contraseña" required />
+        <button type="submit" class="btn-primary-gov">Ingresar</button>
+        <a href="#" class="link">¿Olvidaste tu contraseña?</a>
+      </form>
+
+      <!-- Registro -->
+      <form id="registerForm" class="auth-form" style="display:none">
+        <h3>Crea tu cuenta ciudadana</h3>
+        <label for="registerNombre" class="sr-only">Nombres completos</label>
+        <input type="text" id="registerNombre" name="nombre" placeholder="Nombres completos" required />
+        <label for="registerApellidos" class="sr-only">Apellidos</label>
+        <input type="text" id="registerApellidos" name="apellidos" placeholder="Apellidos" required />
+        <label for="registerEmail" class="sr-only">Correo electrónico</label>
+        <input type="email" id="registerEmail" name="email" placeholder="Correo electrónico" required />
+        <label for="registerPassword" class="sr-only">Contraseña</label>
+        <input type="password" id="registerPassword" name="password" placeholder="Contraseña (mín. 8 caracteres)" required />
+        <label for="registerTerms">
+          <input type="checkbox" id="registerTerms" name="terms" required> Acepto los <a href="#">Términos y Condiciones</a>
+        </label>
+        <button type="submit" class="btn-primary-gov">Crear Cuenta</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="module" src="chatbot.js"></script>
+</body>
+</html>
